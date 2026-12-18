@@ -1,0 +1,5 @@
+'ECI.thmA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.thmA_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.thmA_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.thmA_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.ThmA.card_le_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]

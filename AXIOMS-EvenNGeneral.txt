@@ -1,0 +1,9 @@
+'ECI.even_le_two_pow_sub_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M10_le_508' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M12_le_2044' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M14_le_8188' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.even_le_two_pow_sub_four : ∀ (n : ℕ),
+  6 ≤ n →
+    Even n →
+      (∀ (k : ℕ), n ≠ 2 ^ k) →
+        2 ^ (n - 2) % n ≠ 2 → ∀ (F : Finset (Equiv.Perm (Fin n))), ECI.IsECI F → F.card ≤ 2 ^ (n - 1) - 4

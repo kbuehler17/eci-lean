@@ -1,0 +1,101 @@
+'ECI.eci_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.eci_odd : ∀ (n : ℕ),
+  Odd n →
+    3 ≤ n →
+      ∀ (F : Finset (Equiv.Perm (Fin n))),
+        (∀ a ∈ F, ∀ b ∈ F, a ≠ b → ∃ x, Even (Function.minimalPeriod (⇑(a⁻¹ * b)) x)) → F.card ≤ 2 ^ (n - 2)
+'ECI.proper_eci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.reversing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.lindzey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.exists_even_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.exists_eci_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.exact_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M15' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.exact_two_pow : ∀ (i j n : ℕ),
+  1 ≤ i →
+    1 ≤ j →
+      n + 1 = 2 ^ i + 2 ^ j →
+        (∃ F, ECI.IsECI F ∧ F.card = 2 ^ (n - 2)) ∧
+          ∀ (F : Finset (Equiv.Perm (Fin n))), ECI.IsECI F → F.card ≤ 2 ^ (n - 2)
+def ECI.IsECI.{u_1} : {ι : Type u_1} → Finset (Equiv.Perm ι) → Prop :=
+fun {ι} F => ∀ a ∈ F, ∀ b ∈ F, a ≠ b → ∃ x, Even (Function.minimalPeriod (⇑(a⁻¹ * b)) x)
+'ECI.exact_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.minimalPeriod_mul_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.product_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.gad_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M13_ge_1536' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.M13_ge_1536 : ∃ F, ECI.IsECI F ∧ F.card = 1536
+'ECI.product_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.product_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.gadget12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M21_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M29_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.product_ineq : ∀ (a b : ℕ),
+  2 ≤ a →
+    1 ≤ b →
+      ∀ (F : Finset (Equiv.Perm (Fin a))),
+        ECI.IsECI F → ∀ (G : Finset (Equiv.Perm (Fin b))), ECI.IsECI G → ∃ H, ECI.IsECI H ∧ F.card * G.card ≤ 2 * H.card
+ECI.gadget12 : ∀ (n : ℕ),
+  6 ≤ n → ∀ (G : Finset (Equiv.Perm (Fin (n - 5)))), ECI.IsECI G → ∃ H, ECI.IsECI H ∧ H.card = 12 * G.card
+ECI.M21_ge : ∃ F, ECI.IsECI F ∧ F.card = 393216
+ECI.M29_ge : ∃ F, ECI.IsECI F ∧ F.card = 50331648
+'ECI.S5_eci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.S5_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.S5_not_double_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.s5_oneLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.S5_eci : ECI.IsECI ECI.S5fam
+ECI.S5_card : ECI.S5fam.card = 8
+ECI.S5_not_double_translate : ∀ (Q : Subgroup (Equiv.Perm (Fin 5))) (σ τ : Equiv.Perm (Fin 5)),
+  ↑ECI.S5fam ≠ {g | ∃ q ∈ Q, g = σ * q * τ}
+'ECI.lindzey_eq_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.lindzey_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M10_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ECI.lindzey_eq_regular : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι],
+  1 ≤ Fintype.card ι →
+    ∀ (F : Finset (Equiv.Perm ι)),
+      ECI.IsECI F → F.card = 2 ^ (Fintype.card ι - 1) → ∀ (i j : ι), Fintype.card ι * {a ∈ F | a j = i}.card = F.card
+ECI.lindzey_lt : ∀ (n : ℕ),
+  1 ≤ n → (¬∃ m, n = 2 ^ m) → ∀ (F : Finset (Equiv.Perm (Fin n))), ECI.IsECI F → F.card < 2 ^ (n - 1)
+ECI.M10_le : ∀ (F : Finset (Equiv.Perm (Fin 10))), ECI.IsECI F → F.card ≤ 510
+'ECI.le_two_pow_sub_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M12_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M14_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.le_two_pow_sub_two : ∀ (n : ℕ),
+  1 ≤ n → (¬∃ m, n = 2 ^ m) → ∀ (F : Finset (Equiv.Perm (Fin n))), ECI.IsECI F → F.card ≤ 2 ^ (n - 1) - 2
+ECI.M10_le : ∀ (F : Finset (Equiv.Perm (Fin 10))), ECI.IsECI F → F.card ≤ 510
+ECI.M12_le : ∀ (F : Finset (Equiv.Perm (Fin 12))), ECI.IsECI F → F.card ≤ 2046
+ECI.M14_le : ∀ (F : Finset (Equiv.Perm (Fin 14))), ECI.IsECI F → F.card ≤ 8190
+'ECI.odd_eq_feat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.odd_eq_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.eci_odd_eq_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ECI.odd_eq_feat_zero : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι],
+  Odd (Fintype.card ι) →
+    3 ≤ Fintype.card ι →
+      ∀ (F : Finset (Equiv.Perm ι)),
+        ECI.IsECI F →
+          F.card = 2 ^ (Fintype.card ι - 2) →
+            ∀ (k : ECI.K ι), Even k.fst.card → k.fst.Nonempty → ∑ a ∈ F, ECI.feat a k = 0
+ECI.eci_odd_eq_pair_count : ∀ (n : ℕ),
+  Odd n →
+    3 ≤ n →
+      ∀ (F : Finset (Equiv.Perm (Fin n))),
+        ECI.IsECI F →
+          F.card = 2 ^ (n - 2) →
+            ∀ {j1 j2 : Fin n},
+              j1 ≠ j2 →
+                ∀ (i1 i2 : Fin n),
+                  ↑n * (↑{a ∈ F | a j1 = i1 ∧ a j2 = i2}.card - ↑{a ∈ F | a j1 = i2 ∧ a j2 = i1}.card) =
+                    ↑{a ∈ F | a j1 = i1}.card + ↑{a ∈ F | a j2 = i2}.card - ↑{a ∈ F | a j2 = i1}.card -
+                      ↑{a ∈ F | a j1 = i2}.card
+'ECI.gad7_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.gadget20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M14_ge_2560' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.M22_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ECI.gadget20 : ∀ (n : ℕ),
+  7 ≤ n → ∀ (G : Finset (Equiv.Perm (Fin (n - 6)))), ECI.IsECI G → ∃ H, ECI.IsECI H ∧ H.card = 20 * G.card
+ECI.M14_ge_2560 : ∃ F, ECI.IsECI F ∧ F.card = 2560
+ECI.M22_ge : ∃ F, ECI.IsECI F ∧ F.card = 655360

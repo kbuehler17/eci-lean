@@ -38,7 +38,26 @@ import ECI
 #check @ECI.S5_not_double_translate
 #print axioms ECI.lindzey_eq_regular
 #print axioms ECI.lindzey_lt
-#print axioms ECI.le_two_pow_sub_two
 #print axioms ECI.M10_le
+#check @ECI.lindzey_eq_regular
+#check @ECI.lindzey_lt
+#check @ECI.M10_le
+#print axioms ECI.le_two_pow_sub_two
 #print axioms ECI.M12_le
 #print axioms ECI.M14_le
+#check @ECI.le_two_pow_sub_two
+#check @ECI.M10_le
+#check @ECI.M12_le
+#check @ECI.M14_le
+#print axioms ECI.odd_eq_feat_zero
+#print axioms ECI.odd_eq_pair_count
+#print axioms ECI.eci_odd_eq_pair_count
+#check @ECI.odd_eq_feat_zero
+#check @ECI.eci_odd_eq_pair_count
+#print axioms ECI.gad7_check
+#print axioms ECI.gadget20
+#print axioms ECI.M14_ge_2560
+#print axioms ECI.M22_ge
+#check @ECI.gadget20
+#check @ECI.M14_ge_2560
+#check @ECI.M22_ge

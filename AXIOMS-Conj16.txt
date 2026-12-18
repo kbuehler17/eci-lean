@@ -1,0 +1,7 @@
+Build completed successfully (18403 jobs).
+'ECI.conj16_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.card_sylow_perm_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.S6_eci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.S6_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.s6_oneLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ECI.S6_not_double_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
